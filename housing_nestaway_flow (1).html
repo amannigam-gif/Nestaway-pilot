@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Housing × Nestaway — Process Flow</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --housing-blue: #1a3a5c;
+    --housing-mid: #2563a8;
+    --housing-light: #dbeafe;
+    --nestaway-teal: #0d6e6e;
+    --nestaway-light: #ccfbf1;
+    --owner-amber: #92400e;
+    --owner-light: #fef3c7;
+    --seeker-purple: #5b21b6;
+    --seeker-light: #ede9fe;
+    --risk-red: #991b1b;
+    --risk-light: #fee2e2;
+    --bg: #f8f7f4;
+    --text: #1c1917;
+    --muted: #78716c;
+    --border: #e7e5e4;
+    --white: #ffffff;
+    --shadow: 0 2px 12px rgba(0,0,0,0.07);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 40px 20px 80px;
+  }
+
+  /* HEADER */
+  .header {
+    max-width: 860px;
+    margin: 0 auto 48px;
+    text-align: center;
+  }
+  .header-badge {
+    display: inline-block;
+    background: var(--housing-blue);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+  }
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 38px;
+    font-weight: 400;
+    color: var(--housing-blue);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .header h1 span { color: var(--housing-mid); }
+  .header p {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 20px;
+  }
+  .pilot-meta {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .meta-chip {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--housing-blue);
+  }
+
+  /* LEGEND */
+  .legend {
+    max-width: 860px;
+    margin: 0 auto 40px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .legend-dot {
+    width: 12px; height: 12px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  /* PHASE SECTION */
+  .phase-section {
+    max-width: 860px;
+    margin: 0 auto 48px;
+  }
+  .phase-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .phase-number {
+    width: 36px; height: 36px;
+    background: var(--housing-blue);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+  .phase-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--housing-blue);
+    font-weight: 400;
+  }
+  .phase-subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* STEP CARD */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .step-row {
+    display: flex;
+    gap: 0;
+    position: relative;
+  }
+  .step-connector {
+    width: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .step-dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--housing-blue);
+    border: 3px solid var(--white);
+    box-shadow: 0 0 0 2px var(--housing-blue);
+    flex-shrink: 0;
+    margin-top: 18px;
+    z-index: 1;
+  }
+  .step-line {
+    width: 2px;
+    background: #d6d3d1;
+    flex: 1;
+    margin-top: 4px;
+  }
+  .step-line.last { display: none; }
+
+  .step-card {
+    flex: 1;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s;
+  }
+  .step-card:hover { box-shadow: var(--shadow-lg); }
+
+  .step-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .step-num {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-transform: uppercase;
+    padding-top: 2px;
+    white-space: nowrap;
+  }
+  .step-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .step-desc {
+    font-size: 14px;
+    color: #57534e;
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+
+  .step-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .actor-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .actor-housing { background: var(--housing-light); color: var(--housing-blue); }
+  .actor-nestaway { background: var(--nestaway-light); color: var(--nestaway-teal); }
+  .actor-owner { background: var(--owner-light); color: var(--owner-amber); }
+  .actor-seeker { background: var(--seeker-light); color: var(--seeker-purple); }
+
+  /* RISK BOX */
+  .risk-box {
+    background: var(--risk-light);
+    border-left: 3px solid #ef4444;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+  .risk-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--risk-red);
+    margin-bottom: 3px;
+  }
+  .risk-text { color: #7f1d1d; line-height: 1.5; }
+  .mitigation-text {
+    color: #166534;
+    margin-top: 4px;
+    font-size: 12px;
+  }
+  .mitigation-text strong { font-weight: 600; }
+
+  /* NOTE BOX */
+  .note-box {
+    background: #f0fdf4;
+    border-left: 3px solid #22c55e;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #14532d;
+  }
+  .note-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #15803d;
+    margin-bottom: 3px;
+  }
+
+  /* REVENUE TABLE */
+  .revenue-section {
+    max-width: 860px;
+    margin: 0 auto 48px;
+  }
+  .rev-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    font-size: 13px;
+  }
+  .rev-table th {
+    background: var(--housing-blue);
+    color: #fff;
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+  }
+  .rev-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: top;
+  }
+  .rev-table tr:last-child td { border-bottom: none; }
+  .rev-table tr:nth-child(even) td { background: #fafaf9; }
+  .target-row td { background: #eff6ff !important; font-weight: 600; }
+
+  /* DIVIDER */
+  .phase-divider {
+    max-width: 860px;
+    margin: 0 auto 40px;
+    border: none;
+    border-top: 2px dashed var(--border);
+  }
+
+  /* FOOTER */
+  .footer {
+    max-width: 860px;
+    margin: 48px auto 0;
+    text-align: center;
+    font-size: 11px;
+    color: #a8a29e;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 26px; }
+    .step-card { padding: 14px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-badge">Confidential · Internal Use Only</div>
+  <h1>Housing <span>×</span> Nestaway<br>Rental Fulfillment Pilot</h1>
+  <p>Sequential process flow covering roles, responsibilities, payment triggers, and key risks at every stage.</p>
+  <div class="pilot-meta">
+    <span class="meta-chip">📍 Bengaluru & Gurugram</span>
+    <span class="meta-chip">📅 3-Month Pilot</span>
+    <span class="meta-chip">🏠 Rental Properties Only</span>
+    <span class="meta-chip">⚙️ Off-Platform (Phase 1)</span>
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#2563a8"></div> Housing</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#0d6e6e"></div> Nestaway</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#b45309"></div> Owner</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#5b21b6"></div> Seeker</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div> Risk</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div> Note</div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- PHASE A: OWNER ONBOARDING -->
+<!-- ═══════════════════════════════════════ -->
+<div class="phase-section">
+  <div class="phase-label">
+    <div class="phase-number">A</div>
+    <div>
+      <div class="phase-title">Owner Onboarding</div>
+      <div class="phase-subtitle">Steps 1–6 · Housing leads · Owner pays upfront</div>
+    </div>
+  </div>
+
+  <div class="steps">
+
+    <div class="step-row">
+      <div class="step-connector"><div class="step-dot"></div><div class="step-line"></div></div>
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-num">Step 1</div>
+          <div class="step-title">Owner lists property on Housing (existing flow)</div>
+        </div>
+        <div class="step-desc">Owner lists their rental property on Housing.com via the standard DIY listing flow. No change to the existing process at this stage.</div>
+        <div class="step-meta">
+          <span class="actor-tag actor-owner">Owner</span>
+          <span class="actor-tag actor-housing">Housing Platform</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-row">
+      <div class="step-connector"><div class="step-dot"></div><div class="step-line"></div></div>
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-num">Step 2</div>
+          <div class="step-title">Housing telesales identifies & pitches fulfillment package</div>
+        </div>
+        <div class="step-desc">Housing ops identifies owner listings in Bengaluru and Gurugram that are eligible for the pilot. Telesales agent calls the owner and pitches the Housing × Nestaway Fulfillment Package.</div>
+        <div class="step-meta">
+          <span class="actor-tag actor-housing">Housing Telesales</span>
+        </div>
+        <div class="note-box">
+          <div class="note-label">Pitch Includes</div>
+          End-to-end managed service to find a verified tenant · Free property visits organised for interested seekers · No broker dependency · ₹~10,000 package fee payable upfront
+        </div>
+      </div>
+    </div>
+
+    <div class="step-row">
+      <div class="step-connector"><div class="step-dot"></div><div class="step-line"></div></div>
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-num">Step 3</div>
+          <div class="step-title">T&C communicated to owner</div>
+        </div>
+        <div class="step-desc">If the owner is interested, the agent walks them through the key Terms & Conditions before payment is collected.</div>
+        <div class="step-meta">
+          <span class="actor-tag actor-housing">Housing Telesales</span>
+          <span class="actor-tag actor-owner">Owner</span>
+        </div>
+        <div class="note-box">
+          <div class="note-label">Key T&C Points</div>
+          ₹~10,000 package fee · Housing × Nestaway has <strong>2 months</strong> to find a tenant · Owner must provide available visit time slots · Owner has a <strong>right of 3 refusals</strong> (may decline up to 3 interested seekers) · Refund only claimable after 2-month SLA expiry if unfulfilled · After 3rd refusal, refund right is forfeited
+        </div>
+      </div>
+    </div>
+
+    <div class="step-row">
+      <div class="step-connector"><div class="step-dot"></div><div class="step-line"></div></div>
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-num">Step 4</div>
+          <div class="step-title">Owner pays ₹~10,000 & signs T&C</div>
+        </div>
+        <div class="step-desc">Interested owner pays via a Housing payment link. T&C document is formally signed. Payment is collected into Housing's bank account. Invoice issued to owner by Housing.</div>
+        <div class="step-meta">
+          <span class="actor-tag actor-owner">Owner</span>
+          <span class="actor-tag actor-housing">Housing (Payment)</span>
+        </div>
+        <div class="note-box">
+          <div class="note-label">Revenue Recognition</div>
+          Owner package fee (₹~10,000) is fully retained by Housing. Recognised on a straight-line basis over the 2-month service period, not at point of payment.
+        </div>
+        <div class="risk-box">
+          <div class="risk-label">⚠ Risk — Refund Obligation</div>
+          <div class="risk-text">Housing carries a refund liability for the ₹10,000 if fulfillment is not achieved within 2 months.</div>
+          <div class="mitigation-text"><strong>Mitigant:</strong> 3-refusal rule prevents bad-faith owners from engineering non-closure. Pilot explicitly tests demand depth to assess this risk.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-row">
+      <div class="step-connector"><div class="step-dot"></div><div class="step-line"></div></div>
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-num">Step 5</div>
+          <div class="step-title">Listing removed from public marketplace</div>
+        </div>
+        <div class="step-desc">Once payment is confirmed, the owner's listing is removed from Housing's public search. It is now managed as a pilot property within the fulfillment programme.</div>
+        <div class="step-meta">
+          <span class="actor-tag actor-housing">Housing Ops</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-row">
+      <div class="step-connector"><div class="step-dot"></div><div class="step-line"></div></div>
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-num">Step 6</div>
+          <div class="step-title">Owner details shared with Nestaway</div>
+        </div>
+        <div class="step-desc">Housing ops shares the owner's contact details, property info, and preferred visit time slots with Nestaway via GSheet. Nestaway calls the owner, confirms visit slots, and becomes the owner's single point of contact for all subsequent queries.</div>
+        <div class="step-meta">
+          <span class="actor-tag actor-housing">Housing Ops</span>
+          <span class="actor-tag actor-nestaway">Nestaway</span>
+          <span class="actor-tag actor-owner">Owner</span>
+        </div>
+        <div class="risk-box">
+          <div class="risk-label">⚠ Risk — Disintermediation</div>
+          <div class="risk-text">Nestaway now has direct access to the owner and may attempt to conduct transactions outside the partnership.</div>
+          <div class="mitigation-text"><strong>Mitigant:</strong> Contractual non-solicitation clause · Clawback provision · Housing conducts weekly check-in calls with owners independently to detect anomalies.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="phase-divider">
+
+<!-- ═══════════════════════════════════════ -->
+<!-- PHASE B: SEEKER JOURNEY -->
+<!-- ═══════════════════════════════════════ -->
+<div class="phase-section">
+  <div class="phase-label">
+    <div class="phase-number">B</div>
+    <div>
+      <div class="phase-title">Seeker Identification & Site Visit</div>
+      <div class="phase-subtitle">Steps 7–12 · Nestaway leads field · No seeker payment yet</div>
+    </div>
+  </div>
+
+  <div class="steps">
+
+    <div class="step-row">
+      <div class="step-connector"><div class="step-dot"></div><div class="step-line"></div></div>
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-num">Step 7</div>
+          <div class="step-title">Housing identifies matching seekers</div>
+        </div>
+        <div class="step-desc">Housing's internal matching logic surfaces seekers who have dropped leads with similar locality, configuration, and budget to the pilot properties. These seekers are already on Housing's platform and have shown intent.</div>
+        <div class="step-meta">
+          <span class="actor-tag actor-housing">Housing Ops / Matching Logic</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-row">
+      <div class="step-connector"><div class="step-dot"></div><div class="step-line"></div></div>
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-num">Step 8</div>
+          <div class="step-title">Housing telesales takes seeker consent</div>
+        </div>
+        <div class="step-desc">Housing telesales calls the identified seekers and informs them about the fulfillment programme. Seekers are clearly told that a brokerage fee (15-day or 30-day rent depending on the city) will be payable at closure. No payment is collected at this stage.</div>
+        <div class="step-meta">
+          <span class="actor-tag actor-housing">Housing Telesales</span>
+          <span class="actor-tag actor-seeker">Seeker</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-row">
+      <div class="step-connector"><div class="step-dot"></div><div class="step-line"></div></div>
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-num">Step 9</div>
+          <div class="step-title">Batch of 5 seeker leads shared with Nestaway</div>
+        </div>
+        <div class="step-desc">Housing shares a batch of 5 consenting seekers with Nestaway per pilot property via GSheet. The next batch is released only after Nestaway provides feedback on all 5 seekers in the current batch. This controls lead release and prevents bulk data sharing.</div>
+        <div class="step-meta">
+          <span class="actor-tag actor-housing">Housing Ops</span>
+          <span class="actor-tag actor-nestaway">Nestaway</span>
+        </div>
+        <div class="risk-box">
+          <div class="risk-label">⚠ Risk — Seeker Data Exposure</div>
+          <div class="risk-text">Nestaway now has seeker contact details and may pitch their own properties or retain seeker data beyond the partnership.</div>
+          <div class="mitigation-text"><strong>Mitigant:</strong> Seeker exclusivity clause in contract · Data deletion obligation at pilot end · Batch-by-batch release limits bulk exposure.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-row">
+      <div class="step-connector"><div class="step-dot"></div><div class="step-line"></div></div>
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-num">Step 10</div>
+          <div class="step-title">Nestaway qualifies seekers & schedules visits</div>
+        </div>
+        <div class="step-desc">Nestaway calls each seeker, confirms property-specific interest, and books a field agent slot for a site visit. Nestaway coordinates visit timing with the owner based on pre-shared availability slots.</div>
+        <div class="step-meta">
+          <span class="actor-tag actor-nestaway">Nestaway</span>
+          <span class="actor-tag actor-seeker">Seeker</span>
+          <span class="actor-tag actor-owner">Owner</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-row">
+      <div class="step-connector"><div class="step-dot"></div><div class="step-line"></div></div>
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-num">Step 11</div>
+          <div class="step-title">Field visit conducted (free for seeker)</div>
+        </div>
+        <div class="step-desc">Nestaway's field agent accompanies the seeker for the property visit. All field costs (agent time, travel) are borne entirely by Nestaway.</div>
+        <div class="step-meta">
+          <span class="actor-tag actor-nestaway">Nestaway Field Agent</span>
+          <span class="actor-tag actor-seeker">Seeker</span>
+        </div>
+        <div class="risk-box">
+          <div class="risk-label">⚠ Risk — Field Conduct Liability</div>
+          <div class="risk-text">Agent misconduct during visits could create legal or reputational risk for Housing.</div>
+          <div class="mitigation-text"><strong>Mitigant:</strong> Contract places full field liability on Nestaway · Owner & seeker T&Cs clearly state Housing's role is limited to platform & payment.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-row">
+      <div class="step-connector"><div class="step-dot"></div><div class="step-line"></div></div>
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-num">Step 12</div>
+          <div class="step-title">Housing post-visit check-in call to seeker</div>
+        </div>
+        <div class="step-desc">After every visit, Housing independently calls the seeker to confirm: (a) the visit happened, (b) whether they are interested in the property. This is logged separately by Housing ops and serves as an independent verification layer.</div>
+        <div class="step-meta">
+          <span class="actor-tag actor-housing">Housing Ops</span>
+          <span class="actor-tag actor-seeker">Seeker</span>
+        </div>
+        <div class="note-box">
+          <div class="note-label">Why This Matters</div>
+          Housing's independent log protects against Nestaway under-reporting seeker interest or misreporting visit outcomes in the GSheet.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="phase-divider">
+
+<!-- ═══════════════════════════════════════ -->
+<!-- PHASE C: CLOSURE & PAYMENT -->
+<!-- ═══════════════════════════════════════ -->
+<div class="phase-section">
+  <div class="phase-label">
+    <div class="phase-number">C</div>
+    <div>
+      <div class="phase-title">Closure & Payment Flow</div>
+      <div class="phase-subtitle">Steps 13–18 · Seeker pays · Housing collects · Nestaway remitted post-closure</div>
+    </div>
+  </div>
+
+  <div class="steps">
+
+    <div class="step-row">
+      <div class="step-connector"><div class="step-dot"></div><div class="step-line"></div></div>
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-num">Step 13</div>
+          <div class="step-title">Seeker confirms interest — T&C signed & 25% token collected</div>
+        </div>
+        <div class="step-desc">When a seeker decides to proceed with a property, Nestaway shares the T&C with the seeker (outlining refund rights and closure obligations). Seeker signs and pays a 25% token amount via a Housing payment link facilitated by the Nestaway field agent. This token is refundable if the owner refuses within the 2-day window.</div>
+        <div class="step-meta">
+          <span class="actor-tag actor-nestaway">Nestaway</span>
+          <span class="actor-tag actor-seeker">Seeker</span>
+          <span class="actor-tag actor-housing">Housing (Payment Gateway)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-row">
+      <div class="step-connector"><div class="step-dot"></div><div class="step-line"></div></div>
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-num">Step 14</div>
+          <div class="step-title">Seeker profile shared with owner for decision</div>
+        </div>
+        <div class="step-desc">Once the token is collected, Housing shares the seeker's full profile (including the police verification report from Nestaway) with the owner. The owner has a 2-day window to accept or refuse the seeker.</div>
+        <div class="step-meta">
+          <span class="actor-tag actor-housing">Housing Ops</span>
+          <span class="actor-tag actor-owner">Owner</span>
+        </div>
+        <div class="risk-box">
+          <div class="risk-label">⚠ Risk — Bad-Faith Owner Refusals</div>
+          <div class="risk-text">Owner may refuse valid seekers to engineer a non-closure and claim refund after dealing offline.</div>
+          <div class="mitigation-text"><strong>Mitigant:</strong> 3-refusal limit — 3rd refusal forfeits refund right · Housing tracks refusal count · Weekly owner calls detect anomalies.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-row">
+      <div class="step-connector"><div class="step-dot"></div><div class="step-line"></div></div>
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-num">Step 15a</div>
+          <div class="step-title">If owner refuses → seeker refunded, shown alternate properties</div>
+        </div>
+        <div class="step-desc">If the owner exercises a refusal within the 2-day window, the seeker's 25% token is fully refunded within a pre-defined SLA. The seeker may then be shown alternative pilot properties if available.</div>
+        <div class="step-meta">
+          <span class="actor-tag actor-housing">Housing Ops</span>
+          <span class="actor-tag actor-seeker">Seeker</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-row">
+      <div class="step-connector"><div class="step-dot"></div><div class="step-line"></div></div>
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-num">Step 15b</div>
+          <div class="step-title">If owner accepts → rent agreement created & remaining 75% collected</div>
+        </div>
+        <div class="step-desc">Nestaway creates the rent agreement between owner and seeker. At the point of handing over the rent agreement, Nestaway collects the remaining 75% of the full brokerage from the seeker via a Housing payment link. Invoice is issued to the seeker by Housing. All other financial transactions between owner and seeker — security deposit, monthly rent — are conducted directly between the two parties; Housing and Nestaway play no role in these.</div>
+        <div class="step-meta">
+          <span class="actor-tag actor-nestaway">Nestaway</span>
+          <span class="actor-tag actor-seeker">Seeker</span>
+          <span class="actor-tag actor-owner">Owner</span>
+          <span class="actor-tag actor-housing">Housing (Payment Gateway)</span>
+        </div>
+        <div class="note-box">
+          <div class="note-label">Revenue Recognition — Seeker</div>
+          Full seeker brokerage recognised at the point of full payment (100% collected). Not at token stage.
+        </div>
+      </div>
+    </div>
+
+    <div class="step-row">
+      <div class="step-connector"><div class="step-dot"></div><div class="step-line"></div></div>
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-num">Step 17</div>
+          <div class="step-title">Housing marks closure & remits Nestaway's revenue share</div>
+        </div>
+        <div class="step-desc">Housing ops confirms closure in GSheet. Housing remits Nestaway's revenue share from the seeker brokerage collected. The owner's ₹10,000 package fee is fully retained by Housing and is not shared. Nestaway's share is paid only post-closure — ensuring no payment is made for transactions that may need to be refunded.</div>
+        <div class="step-meta">
+          <span class="actor-tag actor-housing">Housing Ops / Finance</span>
+          <span class="actor-tag actor-nestaway">Nestaway</span>
+        </div>
+        <div class="risk-box">
+          <div class="risk-label">⚠ Risk — Off-Platform Closure</div>
+          <div class="risk-text">Parties may have transacted offline, depriving Housing of its revenue share despite Housing sourcing both parties.</div>
+          <div class="mitigation-text"><strong>Mitigant:</strong> Clawback clause recovers Housing's share from future remittances · Financial incentive for users to report bypass · Audit rights over Nestaway's transaction records.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-row">
+      <div class="step-connector"><div class="step-dot"></div><div class="step-line last"></div></div>
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-num">Step 18</div>
+          <div class="step-title">Weekly owner check-ins (ongoing throughout pilot)</div>
+        </div>
+        <div class="step-desc">Throughout the 2-month SLA period, Housing calls each owner weekly to confirm: visits are happening, Nestaway is servicing them professionally, and no attempts are being made to transact outside the partnership. Feedback is logged in GSheet.</div>
+        <div class="step-meta">
+          <span class="actor-tag actor-housing">Housing Ops</span>
+          <span class="actor-tag actor-owner">Owner</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="phase-divider">
+
+<!-- ═══════════════════════════════════════ -->
+<!-- REVENUE SPLIT TABLE -->
+<!-- ═══════════════════════════════════════ -->
+<div class="revenue-section">
+  <div class="phase-label">
+    <div class="phase-number" style="background:var(--nestaway-teal)">₹</div>
+    <div>
+      <div class="phase-title">Revenue Split — Tiered by Transaction Value</div>
+      <div class="phase-subtitle">Applies to seeker brokerage only · Owner package fee fully retained by Housing</div>
+    </div>
+  </div>
+
+  <table class="rev-table">
+    <thead>
+      <tr>
+        <th>Seeker Brokerage (net of GST)</th>
+        <th>Housing Share</th>
+        <th>Nestaway Share</th>
+        <th>Max Nestaway Payout</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Up to ₹30,000</td>
+        <td>70%</td>
+        <td>30%</td>
+        <td>Up to ₹9,000</td>
+        <td>Kicker tier — ensures Nestaway covers variable costs (~₹7-8K) on low-value transactions</td>
+      </tr>
+      <tr class="target-row">
+        <td>₹30,000 – ₹80,000 ⭐</td>
+        <td>80%</td>
+        <td>20%</td>
+        <td>Up to ₹16,000</td>
+        <td>Target segment for pilot — mid-market BLR / GGN properties (₹50K+ monthly rent)</td>
+      </tr>
+      <tr>
+        <td>₹80,000 & above</td>
+        <td>90%</td>
+        <td>10%</td>
+        <td>Up to ~₹8,000+</td>
+        <td>Premium segment — Housing retains larger share given platform sourcing effort. Note: Nestaway payout at this tier warrants review against variable cost floor.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  Confidential · Housing × Nestaway Rental Fulfillment Pilot · April 2026 · Internal Use Only
+</div>
+
+</body>
+</html>
